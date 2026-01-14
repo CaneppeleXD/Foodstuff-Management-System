@@ -1,0 +1,151 @@
+.contP__container {
+    display: grid;
+    gap: 1rem;
+}
+
+.contP__content {
+    grid-template-columns: 0.5fr 3fr;
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.contP__menu {
+    margin-top: var(--mb-1-5);
+    grid-column: 1;
+    align-self: start;
+    text-align: left;
+    font-size: var(--smaller-font-size);
+    border: 1px solid var(--menu-border-color);
+    background-color: var(--menu-background-color);
+    border-radius: 0.8rem;
+    padding-bottom: 1.5vw;
+    max-height: 20vw;
+}
+
+.contP__home {
+    color: var(--home-link-color);
+    padding-bottom: 5px;
+}
+
+.contP__title {
+    font-size: var(--h1-font-size);
+    text-align: left;
+}
+
+.contP__data-container {
+    grid-column: 2;
+    align-self: stretch;
+    text-align: center;
+}
+
+.contP__data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    padding-top: 1rem;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.contP__icon:hover {
+    cursor: pointer;
+}
+
+.contP__data-object {
+    text-align: left;
+    cursor: pointer;
+}
+
+.contP__section-visible {
+    display: block;
+}
+
+.contP__section-not-visible {
+    display: none;
+}
+
+.contP__rating-checked {
+    color: orange;
+}
+
+.contP__img {
+    text-align: center;
+}
+
+.contP__blob-img {
+    width: 15vw;
+    max-height: 10vw;
+    object-fit: cover;
+}
+
+.contP__table {
+    background: var(--first-color-second);
+    text-align: left;
+}
+
+.contP__grocery-data {
+    width: 100%;
+}
+
+#dark-overlay {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100dvw;
+    height: 100dvh;
+    background: #000000cc;
+    z-index: 101;
+}
+
+.popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--body-color);
+    padding: 1.2rem;
+    z-index: 102;
+}
+
+.popup form :is(input[type="submit"], label) {
+    margin-top: 1rem;
+}
+
+.popup form {
+    display: flex;
+    flex-direction: column;
+}
+
+.popup form input {
+    padding: 0.3rem;
+    box-sizing: border-box;
+}
+
+/* Specific media queries for User Control Panel */
+@media screen and (max-width: 650px) {
+    .contP__content {
+        display: block;
+    }
+
+    .contP__menu {
+        max-height: 100%;
+        margin-top: unset;
+    }
+
+    .contP__data {
+        grid-template-columns: 1fr;
+        grid-auto-flow: unset;
+    }
+
+    .contP__title {
+        padding-top: 5vw;
+    }
+
+    .contP__blob-img {
+        width: 60vw;
+        max-height: 40vw;
+    }
+}

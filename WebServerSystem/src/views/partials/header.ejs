@@ -1,0 +1,48 @@
+<!--==================== HEADER ====================-->
+<header class="header" id="header">
+    <nav class="nav container">
+        <a href="/" class="nav__logo">LOGO</a>
+
+        <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list grid">
+                <li class="nav__item">
+                    <a href="nav1" class="nav__link"> <i class="uil uil-message nav__icon"> </i>nav 1</a>
+                </li>
+                <li class="nav__item">
+                    <a href="nav2" class="nav__link"> <i class="uil uil-message nav__icon"> </i>nav 2</a>
+                </li>
+                <% if (!user) { %>
+                    <li class="nav__item">
+                        <a href="/login" class="nav__link"> <i class="uil uil-message nav__icon"> </i>Login</a>
+                    </li>
+                <% } %>
+                <!-- User profile icon -->
+                <% if (user) { %>
+                    <li class="nav__item">
+                        <a href="/control-panel/just-for-you" class="nav__link active-link" id="user-icon">
+                            <i class="fa fa-user fa-lg user-icon"></i>
+                        </a>
+                        <ul class="contP__head-menu">
+                            <li>
+                                <a href="/control-panel/just-for-you" class="contP__link">Profile</a>
+                            </li>
+                            <li>
+                                <a href="/logout" class="contP__link">Logout</a>
+                            </li>
+                        </ul>
+                    </li>
+                <% } %>
+            </ul>
+            <i class="uil uil-times nav__close" id="nav-close"></i>
+        </div>
+
+        <div class="nav__btns">
+            <!-- theme change button -->
+            <i class="uil uil-moon change-theme" id="theme-button"></i>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="uil uil-apps"></i>
+            </div>
+        </div>
+    </nav>
+</header>

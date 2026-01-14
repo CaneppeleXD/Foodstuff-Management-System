@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/metadata'); %>
+    <title><%= title %></title>
+</head>
+<body>
+    <%- include('./partials/header.ejs'); %>
+    <main class="main">
+        <!--==================== HOME ====================-->
+        <section class="home section" id="home">
+            <div class="home__container container grid">
+                <div class="home__content grid">
+                    <div class="home__social"></div>
+
+                    <!-- svg -->
+                    <div class="home__img">
+                        <img class="home__blob-img" src="/assets/home.png" alt="">
+                    </div>
+
+                    <!-- home title -->
+                    <div class="home__data">
+                        <h1 class="home__title">Easier than before</h1>
+                        <h1 class="home__title big_title">
+                            Meal Planning <br />
+                            made easy
+                        </h1>
+                        <p class="home__description">
+                            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                            Deleniti numquam ex veniam, tempora commodi earum!
+                        </p>
+                        <a href="/startMeal" class="button home-contact-button button--flex">Start a meal</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/js/main.js"></script>
+</body>
+</html>

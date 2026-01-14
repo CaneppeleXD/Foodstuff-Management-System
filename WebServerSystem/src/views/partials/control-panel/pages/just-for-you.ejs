@@ -1,0 +1,18 @@
+<% justForYou.recipes.forEach((recipe) => { %>
+    <div name="justforyou" class="contP__data-object" onclick="window.location.assign('/recipe/from/api?uri='+encodeURIComponent('<%= recipe.uri %>'))">
+        <div class="contP__img">
+            <img class="contP__blob-img" src="<%= recipe.image %>" alt="Cooked food" />
+        </div>
+
+        <div class="contP__recipeName"><%= recipe.name %> <p>Serves: <%= recipe.yield %></p></div>
+        <div class="contP__rating">
+            <% for(let i = 1; i <= recipe.stars; i++) { %>
+                <span class="fa fa-star contP__rating-checked"></span>
+            <% }; %>
+
+            <% for(let i = 1; i <= (5-recipe.stars); i++) { %>
+                <span class="fa fa-star"></span>
+            <% }; %>
+        </div>
+    </div>
+<% }); %>

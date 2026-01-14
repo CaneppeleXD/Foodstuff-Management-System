@@ -1,0 +1,23 @@
+<!-- TODO: INCOMPLETE -->
+
+<% if (storageData.length === 0) { %>
+    <p name="storages">You dont have any storages yet</p>
+<% } else { %>
+    <button id="new-storage-button" name="storages" class="button contP__grocery-data">Add New Storage</button>
+    <!-- <button id="new-ingredient-button" name="ingredients" class="button contP__grocery-data">Add New Ingredient</button> -->
+    <div>
+        <table name="storages" class="contP__table contP__grocery-data">
+            <thead>
+                <tr>
+                    <th>Storage Name</th>
+                </tr>
+            </thead>
+
+            <% storageData.forEach((storage) => { %>
+                <tbody>
+                    <td><a class="contP__link" href="/control-panel/my-groceries/<%= storage.id %>"><%= storage.name %></a></td>
+                </tbody>
+            <% }); %>
+        </table>
+    </div>
+<% } %>

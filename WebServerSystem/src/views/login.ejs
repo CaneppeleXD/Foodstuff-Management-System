@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/metadata'); %>
+    <title><%= title %></title>
+</head>
+<body>
+    <%- include('./partials/header.ejs'); %>
+    <main class="main">
+        <!--==================== LOGIN ====================-->
+        <section class="contact section" id="contact">
+            <h2 class="section__title">Login Credentials</h2>
+            <form method="POST" action="/login-user" class="contact__form grid">
+                <div class="contact__inputs grid">
+                    <div class="contact__content">
+                        <label for="" class="contact__label">Email</label>
+                        <input type="email" class="contact__input" name="email_address">
+                    </div>
+                </div>
+                <div class="contact__content">
+                    <label for="" class="contact__label">Password</label>
+                    <input type="password" class="contact__input" name="password">
+                </div>
+
+                <!-- button -->
+                <div>
+                    <input style="margin: 0 1.5rem" class="button button--flex" type="submit" value="log in">
+                </div>
+
+                <!-- signup button -->
+                <span class="section__subtitle credentials_style">
+                    I don't have an account:
+                    <a class="post_title_route" href="/signup">sign up</a>
+                </span>
+            </form>
+        </section>
+    </main>
+    <script src="/js/main.js"></script>
+</body>
+</html>

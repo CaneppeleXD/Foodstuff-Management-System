@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/metadata'); %>
+    <title><%= title %></title>
+</head>
+<body>
+    <%- include('./partials/header.ejs'); %>
+    <main class="main">
+        <!--==================== START MEAL ====================-->
+        <section class="home section" id="startMeal">
+            <div class="container startM__main">
+                <h2 class="startM__title">How do you want to start?</h2>
+                <div class="startM__options" id="start-options">
+                    <a href="/startMeal/create?ingredients=true">From the Ingredients I have</a>
+                    <a href="/startMeal/create">I want to choose the Ingredients</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/js/main.js"></script>
+</body>
+</html>

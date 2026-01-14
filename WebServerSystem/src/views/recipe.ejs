@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/metadata'); %>
+        <title>
+            <%= title %>
+        </title>
+</head>
+
+<body>
+    <!--==================== HEADER ====================-->
+    <%- include('./partials/header.ejs'); %>
+        <!--==================== MAIN ====================-->
+        <main class="main">
+            <!--==================== START MEAL ====================-->
+            <section class="home section" id="recipe">
+                <div class="container recipe__main">
+                    <h2>
+                        <%= recipe.name %>
+                    </h2>
+                    <div class="recipe__imgContainer">
+                        <img src="<%= recipe.imageBig ? recipe.imageBig : recipe.image %>" alt="<%= recipe.name %>">
+                    </div>
+                    <div class="recipe__info">
+                        <div class="recipe__favourite" onclick="<% if (recipe.favourite) { %>recipeRemoveFavourite<% } else { %>recipeAddFavourite<% } %>('<%= recipe.uri %>')">
+                            <% if (recipe.favourite) { %>
+                                <p><strong>Remove from Favourites</strong></p>
+                                <span class="fa fa-star contP__rating-checked"></span>
+                                <% } else { %>
+                                    <p><strong>Add to Favourites</strong></p>
+                                    <span class="fa fa-star"></span>
+                                <% } %>
+                        </div>
+                        <div class="recipe__vertical">
+                            <p><strong>Number of People</strong></p>
+                            <p><%= recipe.yield %> <%= recipe.yield > 1 ? "people" : "person" %></p>
+                        </div>
+                        <div class="recipe__vertical">
+                            <p><strong>Type of food</strong></p>
+                            <p><%= recipe.type.split(" ").map(word => word[0].toUpperCase()+word.substring(1)).join(" ") %> food</p>
+                        </div>
+                    </div>
+                    <div class="recipe__description">
+                        <div class="recipe__vertical">
+                            <p><strong>Description</strong></p>
+                            <p><%= recipe.description %></p>
+                        </div>
+                    </div>
+                    <div class="recipe__ingredients">
+                        <div class="recipe__vertical">
+                            <p><strong>Ingredients</strong></p>
+                            <ul>
+                                <% recipe.ingredients.forEach(ingredient => { %>
+                                    <li><%= ingredient.text  %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="recipe__ingredients">
+                        <div class="recipe__vertical">
+                            <p><strong>Ingredients</strong></p>
+                            <ul>
+                                <% recipe.ingredients.forEach(ingredient => { %>
+                                    <li><%= ingredient.text  %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="recipe__instructions">
+                        <p><strong>Instructions</strong></p>
+                        <% if (recipe.instructions) { %>
+                            <ul>
+                                <% for (let i = 0; i < recipe?.instructions.length; i++) { %>
+                                    <li><strong>Step <%= i %>:</strong> <%= recipe.instructions[i].text  %></li>
+                                <% } %>
+                            </ul>
+                        <% } else { %>
+                            <p>To see the instructions click <a href="<%= recipe.url %>" target="_blank">here</a></p>
+                        <% } %>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!--==================== MAIN JS ====================-->
+        <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../metadata'); %>
+    <title><%= title %></title>
+	<link rel="stylesheet" type="text/css" href="/css/control-panel.css" />
+</head>
+<body>
+    <%- include('../header.ejs'); %>
+
+    <main class="main">
+        <section class="home section" id="controlPanel">
+            <div class="container contP__container">
+                <div class="contP__content">
+
+                    <!-- Control panel left menu -->
+                    <div class="contP__menu">
+                        <a class="contP__link contP__home" href="/">Home</a>
+                        <ul>
+                            <!-- Managed with event listeners -->
+                            <li><a href="/control-panel/my-groceries" id="aMyGroceries" class="contP__link">My Groceries</a></li>
+                            <li><a href="/control-panel/favourites" id="aFavourites" class="contP__link">Favourites</a></li>
+                            <li><a href="/logout" class="contP__link"><i class="uil"></i>Logout</a></li>
+                        </ul>
+
+                        <a style="display: none;" href="#" class="button home-contact-button button--flex">Start a meal</a>
+                    </div>
+
+                    <!-- Container for central part of the page -->
+                    <div class="contP__data-container">
+                        <h1 id="h1SectionTitle" class="contP__title"><%= sectionTitle %></h1>
+                        <div class="contP__data contP__container">
+                            <%- content %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div id="dark-overlay" style="display: none;"></div>
+    </main>
+    <script src="/js/main.js"></script>
+    <script src="/js/control-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/metadata'); %>
+        <title>
+            <%= title %>
+        </title>
+</head>
+
+<body>
+    <!--==================== HEADER ====================-->
+    <%- include('./partials/header.ejs'); %>
+        <!--==================== MAIN ====================-->
+        <main class="main">
+            <!--==================== START MEAL ====================-->
+            <section class="home section" id="startMealCreate">
+                <div class="container startMC__main">
+                    <form action="/recipes/" method="POST">
+                        <fieldset id="yieldSet" class="hidden">
+                            <h2>How Many People?</h2>
+                            <label for="yield">How many people do you want to cook for?</label>
+                            <input type="number" id="yield" name="yield" min="1" max="50" value="1">
+                        </fieldset>
+                        <fieldset id="ingredientsSet" class="hidden">
+                            <h2>Ingredients</h2>
+                            <h4>Choose the Ingredients of your Meal or select none for a random Meal</h4>
+                            <div id="ingredientsToSelect">
+                                <% ingredients?.forEach(ingredient=> { %>
+                                    <div class="startMC__divList">
+                                        <label>
+                                            <%= ingredient.name %>
+                                                <input type="checkbox" id="tomato" name="ingredients[]"
+                                                    value="<%= ingredient.name %>" checked>
+                                        </label>
+                                    </div>
+                                    <% }); %>
+                            </div>
+                            <div id="addNewIngredient">
+                                <label>Add New Ingredient</label>
+                                <input type="text" placeholder="Type the food to add">
+                                <button type="button">+</button>
+                            </div>
+                        </fieldset>
+                        <fieldset id="typeOfFoodSet" class="hidden">
+                            <h2>Type of Food</h2>
+                            <div class="scrollable">
+                                <div class="startMC__divList">
+                                    <label for="anyFoodType">Any
+                                        <input type="radio" id="anyFoodType" name="type" value="" checked>
+                                    </label>
+                                </div>
+                                <% types.forEach(type=> { %>
+                                    <div class="startMC__divList">
+                                        <label for="<%= type.name %>">
+                                            <%= type.description %>
+                                                <input type="radio" id="<%= type.name %>" name="type"
+                                                    value="<%= type.name %>">
+                                        </label>
+                                    </div>
+                                    <% }); %>
+                            </div>
+                        </fieldset>
+                        <button type="button" id="back-button" class="button back-button control-button">Back</button>
+                        <button type="submit" id="next-button" class="button next-button control-button">Next</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!--==================== MAIN JS ====================-->
+        <script src="/js/main.js"></script>
+</body>
+
+</html>

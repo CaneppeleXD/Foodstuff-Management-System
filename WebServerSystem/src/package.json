@@ -1,0 +1,35 @@
+{
+    "name": "what-will-we-eat",
+    "version": "1.0.0",
+    "description": "Application for the module Agile Software Development",
+    "main": "core/index.js",
+    "scripts": {
+        "test": "npx JEST --config ./__tests/jest.config.json ---verbose",
+        "start": "node core/index.js",
+        "start-dev": "nodemon core/index.js",
+        "build-db": "cat db_schema.sql | sqlite3 database.db #build anew database from the sql file",
+        "clean-db": "rm database.db #remove the old database",
+        "build-db-win": "sqlite3 database.db < db_schema.sql",
+        "clean-db-win": "del database.db"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "axios": "^1.7.3",
+        "bcrypt": "^5.1.1",
+        "ejs": "^3.1.10",
+        "express": "^4.19.2",
+        "express-session": "^1.18.0",
+        "sqlite3": "^5.1.7"
+    },
+    "engines": {
+        "npm": ">=8.0.0",
+        "node": ">=16.0.0"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0",
+        "nodemon": "^3.1.4",
+        "prettier": "^3.3.3",
+        "supertest": "^7.0.0"
+    }
+}

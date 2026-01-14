@@ -1,0 +1,13 @@
+<% if (favourites.recipes.length > 0) { %>
+    <% favourites.recipes.forEach((recipe) => { %>
+    <div name="favourite" class="contP__data-object">
+        <div class="contP__img" onclick="window.location.assign('/recipe/from/api?uri='+encodeURIComponent('<%= recipe.recipeId %>'))" >
+            <img class="contP__blob-img" src="<%= recipe.imgUrl %>" alt="Cooked food" />
+        </div>
+        <div class="contP__recipeName">
+            <%= recipe.recipeName %>
+            <i class="fa fa-trash contP__icon" aria-hidden="true" onclick="controlPanelRemoveFavourite('<%= recipe.userId %>', '<%= recipe.recipeId %>')"></i>
+        </div>
+    </div>
+    <% }); %>
+<% } %>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/metadata'); %>
+        <title>
+            <%= title %>
+        </title>
+</head>
+
+<body>
+    <!--==================== HEADER ====================-->
+    <%- include('./partials/header.ejs'); %>
+        <!--==================== MAIN ====================-->
+        <main class="main">
+            <!--==================== START MEAL ====================-->
+            <section class="home section" id="recipes">
+                <div class="container recipes__main">
+                    <h2>RECIPES</h2>
+                    <h4>Recipes with ingredients you do not have are shown in Red</h4>
+                    <div class="recipes__display">
+                        <% recipes.forEach(recipe => { %>
+                        <div class="recipe__box <%= recipe.missing ? 'missing' : '' %>" onclick="window.location.assign('/recipe/from/api?uri='+encodeURIComponent('<%= recipe.uri %>'))">
+                            <h3><%= recipe.name %></h3>
+                            <p>Serves: <%= recipe.yield %></p>
+                            <p>Region: <%= recipe.type.split(" ").map(word => word[0].toUpperCase()+word.substring(1)).join(" ") %></p>
+                            <div>
+                                <img src="<%= recipe.image %>" alt="<%= recipe.name %>">
+                            </div>
+                        </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!--==================== MAIN JS ====================-->
+        <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+{
+    "globalSetup": "./jest.before-tests.js",
+    "globalTeardown": "./jest.after-tests.js"
+}

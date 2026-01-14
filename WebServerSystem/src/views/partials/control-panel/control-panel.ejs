@@ -1,0 +1,6 @@
+<%- include("./layout", {
+    title: title,
+    sectionTitle: sectionTitle,
+    content: include(`./pages/${page}`),
+    ...locals
+}) %>
